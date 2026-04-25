@@ -1,0 +1,95 @@
+<% content_for :title, "Math Stream Workspace" %>
+
+<main class="math-shell" data-chat-root data-stream-url="<%= chat_stream_path %>">
+  <header class="math-hero">
+    <div>
+      <p class="math-eyebrow">carbon / rails / gleam / clojure / xtdb-path</p>
+      <h1 class="cds--productive-heading-05">xdtb math stream workspace</h1>
+      <p class="cds--body-long-02 math-hero__lede">
+        A streaming chat notebook for math attempts. Rails serves the shell, Carbon provides the design grammar,
+        and the runtime boundary is already split for Gleam solvers and Clojure-backed history.
+      </p>
+    </div>
+    <div class="math-hero__badge-strip" aria-label="Current runtime status">
+      <span class="cds--tag cds--tag--green"><span class="cds--tag__label">rails host live</span></span>
+      <span class="cds--tag cds--tag--cool-gray"><span class="cds--tag__label">gleam contract staged</span></span>
+      <span class="cds--tag cds--tag--warm-gray"><span class="cds--tag__label">xtdb path defined</span></span>
+    </div>
+  </header>
+
+  <section class="math-workspace">
+    <aside class="math-sidebar">
+      <div class="math-panel cds--tile">
+        <p class="math-panel__eyebrow">Context rail</p>
+        <h2 class="cds--productive-heading-03">Why this attempt is different</h2>
+        <div class="math-context-list">
+          <% @context_cards.each do |card| %>
+            <article class="math-context-card">
+              <p class="math-context-card__eyebrow"><%= card[:eyebrow] %></p>
+              <h3 class="cds--productive-heading-01"><%= card[:title] %></h3>
+              <p class="cds--body-compact-02"><%= card[:body] %></p>
+            </article>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="math-panel cds--tile">
+        <p class="math-panel__eyebrow">First slice</p>
+        <ul class="math-checklist cds--body-compact-02">
+          <li>Seeded transcript with prior-attempt framing</li>
+          <li>Server-driven streaming assistant response</li>
+          <li>Carbon token layer mapped to app-owned CSS variables</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="math-chat cds--tile">
+      <div class="math-chat__header">
+        <div>
+          <p class="math-panel__eyebrow">Transcript</p>
+          <h2 class="cds--productive-heading-03">Streaming notebook chat</h2>
+        </div>
+        <p class="cds--body-compact-01 math-chat__status" data-chat-status>Ready to stream.</p>
+      </div>
+
+      <div class="math-transcript" data-chat-transcript aria-live="polite">
+        <% @messages.each do |message| %>
+          <%= render "message", message: message %>
+        <% end %>
+      </div>
+
+      <form class="math-composer" data-chat-form>
+        <label class="cds--label" for="math_prompt">Ask the workspace</label>
+        <div class="math-composer__row">
+          <input
+            id="math_prompt"
+            type="text"
+            class="cds--text-input math-composer__input"
+            placeholder="Ask for an ODE solve, derivative, transform, or proof sketch"
+            autocomplete="off"
+            data-chat-prompt
+          >
+          <button class="cds--btn cds--btn--primary math-composer__button" type="submit" data-chat-submit>
+            Stream answer
+          </button>
+        </div>
+
+        <div class="math-composer__footer">
+          <p class="cds--body-compact-01">Try one of these notebook prompts.</p>
+          <div class="math-prompt-list">
+            <% @example_prompts.each do |prompt| %>
+              <button
+                type="button"
+                class="cds--tag cds--tag--outline"
+                data-chat-example
+                data-prompt="<%= prompt %>"
+              >
+                <span class="cds--tag__label"><%= prompt %></span>
+              </button>
+            <% end %>
+          </div>
+        </div>
+      </form>
+    </section>
+  </section>
+</main>

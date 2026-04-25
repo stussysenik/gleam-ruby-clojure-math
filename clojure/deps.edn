@@ -1,0 +1,9 @@
+{:paths ["src"]
+ :deps {org.clojure/clojure {:mvn/version "1.12.0"}
+        com.xtdb/xtdb-api {:mvn/version "2.1.0"}
+        com.xtdb/xtdb-core {:mvn/version "2.1.0"}}
+ :aliases
+ {:xtdb {:jvm-opts ["--add-opens=java.base/java.nio=ALL-UNNAMED"
+                    "--enabled-native-access=ALL-UNNAMED"
+                    "-Dio.netty.tryReflectionSetAccessible=true"]}
+  :run-math-smoke {:main-opts ["-m" "math-stream.history"]}}}
